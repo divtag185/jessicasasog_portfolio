@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jessica Sasog | Web Developer Portfolio</title>
+  <meta name="description" content="Jessica Sasog - Full-Stack Web Developer specializing in modern responsive websites and applications."/>
+
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 7 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ==================== RESET & BASE ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2% 5%;
+    }
+
+    section { padding: clamp(5rem, 12vw, 10rem) 0; }
+
+    h1, h2 { font-weight: 700; line-height: 1.1; }
+
+    /* ==================== HEADER / NAV ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(12px);
+      padding: 1.2rem 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a { font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #fff; }
+
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        height: 100vh;
+        width: 80%;
+        max-width: 320px;
+        background: rgba(10,10,10,0.8);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 50px 2rem 2rem;
+        transform: translateX(100%);
+        transition: transform 0.45s cubic-bezier(0.77,0,0.175,1);
+        z-index: 999;
+        overflow-y: auto;
+      }
+
+      .nav-links.active { transform: translateX(0); }
+
+      .nav-links li { margin: 0.5rem 0; width: 100%;}
+      .nav-links a { font-size: 1.5rem; font-weight: 600; display: block;}
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.45s;
+      z-index: 998;
+      border: 3px solid yellow;
+    }
+
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    /* ==================== HERO ==================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                  url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80') center/cover no-repeat fixed;
+      padding: clamp(10rem, 20vw, 14rem) 1.5rem 6rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3rem, 10vw, 7.5rem);
+      margin-bottom: 2rem;
+    }
+
+    .hero-content p {
+      font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      border-radius: 50px;
+      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      transition: all 0.3s;
+    }
+
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(255,255,255,0.15); }
+
+    /* ==================== ABOUT ==================== */
+    #about { background: #111; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    /* ==================== SKILLS ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #1a1a1a;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .skill-item:hover { transform: translateY(-8px); }
+
+    .skill-item i { font-size: 1.8rem; min-width: 40px; color: #ccc; }
+
+    /* ==================== PROJECTS ==================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+
+    .project-img { height: 240px; object-fit: cover; }
+
+    .project-info { padding: 1.8rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .tag {
+      background: #222;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    /* ==================== TESTIMONIALS - CAROUSEL ==================== */
+    #testimonials { background: #0a0a0a; }
+
+    .carousel-container {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.8s ease;
+    }
+
+    .testimonial {
+      flex: 0 0 100%;
+      background: #111;
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid #222;
+      text-align: center;
+    }
+
+    .testimonial p { font-style: italic; margin-bottom: 1.5rem; }
+    .author { color: #aaa; font-weight: 500; }
+
+    .carousel-dots {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .dot {
+      height: 10px;
+      width: 10px;
+      margin: 0 6px;
+      background-color: #555;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s;
+      cursor: pointer;
+    }
+
+    .dot.active { background-color: #fff; }
+
+    @media (max-width: 600px) {
+      .testimonial { padding: 2rem 1.5rem; }
+    }
+
+    /* ==================== CONTACT - CLEANED UP ==================== */
+    #contact {
+      text-align: center;
+      background: #000; /* consistent dark background */
+    }
+
+    #contact .content-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    #contact h2 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      margin-bottom: 1.5rem;
+    }
+
+    #contact p {
+      font-size: clamp(1.15rem, 4vw, 1.35rem);
+      opacity: 0.9;
+      margin-bottom: 3rem;
+    }
+
+    #contact .btn {
+      margin-bottom: 3.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem 3rem;
+      font-size: 1.35rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .social-links i {
+      font-size: 2.2rem;
+      min-width: 45px;
+    }
+
+    @media (max-width: 480px) {
+      .social-links {
+        flex-direction: column;
+        gap: 1.8rem;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 1rem 6rem;
+      color: #777;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Jessica Sasog</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Jessica Sasog</h1>
+      <p>Full-Stack Web Developer — crafting clean, fast, responsive & accessible digital experiences.</p>
+      <a href="#projects" class="btn">Explore My Work</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80" alt="Jessica Sasog" style="border-radius:12px; box-shadow:0 20px 50px rgba(0,0,0,0.7);">
+        </div>
+        <div>
+          <h2>About Me</h2>
+          <p>I'm a passionate web developer focused on modern JavaScript ecosystems, performant UIs, and scalable backends. I enjoy solving real problems with elegant, maintainable code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2>Tech Stack</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><i class="fab fa-html5"></i> HTML5 / CSS3</div>
+        <div class="skill-item"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+        <div class="skill-item"><i class="fab fa-react"></i> React / Next.js</div>
+        <div class="skill-item"><i class="fab fa-css3-alt"></i> Tailwind CSS</div>
+        <div class="skill-item"><i class="fab fa-node-js"></i> Node.js / Express</div>
+        <div class="skill-item"><i class="fas fa-database"></i> MongoDB / PostgreSQL</div>
+        <div class="skill-item"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1555066931-bf19c65c7c2e?auto=format&fit=crop&q=80" alt="E-Commerce Platform">
+          <div class="project-info">
+            <h3>E-Commerce Platform</h3>
+            <p>Full-stack online store with authentication, Stripe payments & admin dashboard.</p>
+            <div class="tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">Stripe</span>
+              <span class="tag">Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1460925898913-fff6a7e8e4a2?auto=format&fit=crop&q=80" alt="Task Management App">
+          <div class="project-info">
+            <h3>Task Management App</h3>
+            <p>Collaborative Kanban-style board with real-time updates using WebSockets.</p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">Socket.io</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1551650975-60cb5b56ca4c?auto=format&fit=crop&q=80" alt="Personal Finance Tracker">
+          <div class="project-info">
+            <h3>Personal Finance Tracker</h3>
+            <p>Expense/income tracker with charts, categories and monthly reports.</p>
+            <div class="tags">
+              <span class="tag">Vue.js</span>
+              <span class="tag">Chart.js</span>
+              <span class="tag">Node.js</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <h2>What Clients Say</h2>
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="testimonial">
+            <p>"Jessica delivered clean, fast code with excellent communication. Highly recommend!"</p>
+            <div class="author">— Michael T., Startup Founder</div>
+          </div>
+          <div class="testimonial">
+            <p>"Transformed our outdated site into a modern, blazing-fast experience. Professional & talented."</p>
+            <div class="author">— Sarah L., Marketing Director</div>
+          </div>
+          <div class="testimonial">
+            <p>"Pixel-perfect delivery and great problem-solving skills. Will work with Jessica again!"</p>
+            <div class="author">— David R., Product Manager</div>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FIXED CONTACT SECTION ==================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="content-wrapper">
+        <h2>Let's Build Something Great</h2>
+        <p>I'm currently available for freelance projects, full-time opportunities, or interesting collaborations. Feel free to reach out!</p>
+        <a href="mailto:hello@jessicasasog.com" class="btn">Get in Touch</a>
+
+        <div class="social-links">
+          <a href="https://github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="https://x.com" target="_blank"><i class="fab fa-x-twitter"></i> X / Twitter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Jessica Sasog. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Hamburger Menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    const overlay   = document.getElementById('overlay');
+
+    function toggleMenu() {
+      const isActive = navLinks.classList.toggle('active');
+      overlay.classList.toggle('active', isActive);
+      hamburger.innerHTML = isActive ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+      document.body.style.overflow = isActive ? 'hidden' : '';
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) toggleMenu();
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) toggleMenu();
+    });
+
+    // Testimonials Carousel
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const testimonials = document.querySelectorAll('.testimonial');
+    let currentIndex = 0;
+    let interval;
+
+    testimonials.forEach((_, index) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = index;
+        updateCarousel();
+        resetInterval();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % testimonials.length;
+      updateCarousel();
+    }
+
+    function resetInterval() {
+      clearInterval(interval);
+      interval = setInterval(nextSlide, 6000);
+    }
+
+    interval = setInterval(nextSlide, 6000);
+
+    const carouselContainer = document.querySelector('.carousel-container');
+    carouselContainer.addEventListener('mouseenter', () => clearInterval(interval));
+    carouselContainer.addEventListener('mouseleave', resetInterval);
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
